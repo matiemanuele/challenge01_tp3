@@ -2,11 +2,33 @@ package com.example.myapplication.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.googlefonts.Font
+import androidx.compose.ui.text.googlefonts.GoogleFont
 import androidx.compose.ui.unit.sp
+import com.example.myapplication.R
 
 // Set of Material typography styles to start with
+
+// Proveedor de fuentes externo
+val provider = GoogleFont.Provider(
+    providerAuthority = "com.google.android.gms.fonts",
+    providerPackage = "com.google.android.gms",
+    certificates = R.array.com_google_android_gms_fonts_certs
+)
+
+val robotoFont = GoogleFont(name = "Lobster Two")
+
+val robotoFamily = FontFamily(
+    Font(googleFont = robotoFont, fontProvider = provider, weight = FontWeight.Normal))
+
+// Local de res/font
+val cormorantFamily = FontFamily(
+    Font(R.font.cormorant_regular, FontWeight.Normal),
+    Font(R.font.cormorant_semi_bold, FontWeight.Medium))
+
 val Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,

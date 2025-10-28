@@ -24,6 +24,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.myapplication.R
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.net.toUri
 
 @Composable
 fun WelcomeScreen(
@@ -86,12 +89,17 @@ private fun WelcomeButtons(
     onLogin: () -> Unit,
     onRegister: () -> Unit
 ) {
+    val context = LocalContext.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Button(
-            onClick = onLogin,
+            onClick = {
+//                onLogin,
+                val intent = Intent(Intent.ACTION_DIAL, "tel:+543764148400".toUri())
+                context.startActivity(intent)
+            },
             modifier = Modifier
                 .weight(1f)
                 .height(56.dp),
